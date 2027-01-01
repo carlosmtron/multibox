@@ -26,6 +26,7 @@ These models were developed as part of a thesis research project and offer tools
 - [`scipy`](https://scipy.org)  
 - [`matplotlib`](https://matplotlib.org)  
 - [`xarray`](https://docs.xarray.dev)
+- [`netCDF4`](https://unidata.github.io/netcdf4-python/) and [`Cartopy`](https://cartopy.readthedocs.io/) for the CERES scripts
 
 ## Usage
 
@@ -48,8 +49,25 @@ print(f"Annual mean absorbed radiation: {radiation} W/m²")
 
 The repository includes scripts for working with observational datasets:
 
-- `mapa_albedo.py`: Calculates albedo from satellite data and estimates surface temperatures.
+- `mapa_albedo.py`: Calculates reflected and incoming shortwave radiation and albedo.
+- `comparar_temperaturas.py`: Compares temperatures inferred from longwave radiation with MEP temperatures.
 - `temperaturas_tierra.py`: Computes zonal temperature averages with area weighting.
+
+Run either CERES script from the repository root. Both read the global file
+`data/CERES_EBAF-TOA_Ed4.2_Subset_200003-202310-global.nc` with dimensions
+`time`, `lat` and `lon`. Neither needs a separate zonal CERES file. The CERES
+and MEP input files are not included in this repository.
+
+- `python mapa_albedo.py` needs only `toa_sw_all_mon` and `solar_mon`. It writes
+  `data/latitudes-new.dat` (latitude and zonal albedo), `img/SW_neto.pdf` and
+  `img/albedo.png`. The zonal albedo is the ratio of the two mean fluxes.
+- `python comparar_temperaturas.py` needs `toa_lw_all_mon` and
+  `data/temperaturasMEP.dat` (latitude and °C, in CERES latitude order).
+  It writes `img/temperaturas_comp_CERES.pdf` and `img/discrepanciarelativa.pdf`.
+
+Cartopy may download Natural Earth coastlines on first use. Run
+`python -m unittest discover -s tests` to check the calculations without
+external data or plotting libraries.
 
 ### Climate Models
 

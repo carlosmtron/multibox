@@ -9,9 +9,20 @@ Adaptado de "The Climate Laboratory" de Brian E. J. Rose
 https://brian-rose.github.io/ClimateLaboratoryBook/courseware/transient-cesm.html
 """
 
+from shutil import which
+
 import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 from cartopy.util import add_cyclic_point
+
+
+def configurar_graficos_ceres():
+    """Estilo común de las figuras CERES, con LaTeX cuando está instalado."""
+    plt.rcParams["text.usetex"] = bool(which("latex") and which("dvipng"))
+    plt.rc("xtick", labelsize=14)
+    plt.rc("ytick", labelsize=14)
+    plt.rc("grid", color="#DDDDDD", linewidth=0.8)
+
 
 def make_map(field, colores=plt.cm.viridis):
     longitudes = field.coords['lon']
